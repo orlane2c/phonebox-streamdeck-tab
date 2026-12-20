@@ -1,0 +1,386 @@
+<!-- PhoneBoxChat 2 - Alpha 1 - PhoneBox Twitch chat widget (Style Elgato Stream Deck XL) initiate by Orlane -->
+
+<div id="pb-deck">
+  <div class="pb-topbar">
+    <div class="pb-status-wrap">
+      <span id="pbDot"></span>
+      <span id="pbTwitchState">Twitch : déconnecté</span>
+    </div>
+  </div>
+
+  <div class="pb-bezel">
+    <div id="pbGrid">
+      <!-- Ligne 1 : Col 1 = !id, Col 2 = !discord, Col 3 = GG, Col 4 = !clip, Col 5-6 = touches libres -->
+      <button type="button" id="pbKeyId" class="pb-key pb-cmd" data-svg="id" data-icon="" data-label="!id" data-msg="VALEUR ID DE STREAMELEMENT/STREAMLAB" style="--accent:#a855f7;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="chat" data-icon="" data-label="!discord" data-msg="https://discord.gg/XXXXXXXXXXXXX" style="--accent:#8b5cf6;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="trophy" data-icon="" data-label="GG" data-msg="GG" style="--accent:#eab308;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="clip" data-icon="" data-label="!clip" data-msg="!clip" style="--accent:#f59e0b;"></button>
+      <button type="button" class="pb-key" data-svg="discord" data-icon="" data-label="DISCORD" data-msg="" style="--accent:#5865f2;"></button>
+      <button type="button" class="pb-key" data-svg="rec" data-icon="" data-label="OBS REC" data-msg="" style="--accent:#ef4444;"></button>
+
+      <!-- Ligne 2 : Col 1 = !model, Col 2 = !lurk, Col 3 = !50 de vie, Col 4 = !followage, Col 5-6 = touches libres -->
+      <button type="button" class="pb-key pb-cmd" data-svg="sparkles" data-icon="" data-label="!model" data-msg="https://tinyurl.com/XXXXXXXXXXX" style="--accent:#38bdf8;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="lurk" data-icon="" data-label="!lurk" data-msg="!lurk" style="--accent:#ec4899;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="heart" data-icon="" data-label="!50 de vie" data-msg="50% de vie restant" style="--accent:#ef4444;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="follow" data-icon="" data-label="!followage" data-msg="!followage" style="--accent:#14b8a6;"></button>
+      <button type="button" class="pb-key" data-svg="steam" data-icon="" data-label="STEAM" data-msg="" style="--accent:#38bdf8;"></button>
+      <button type="button" class="pb-key" data-svg="mic" data-icon="" data-label="MICRO" data-msg="" style="--accent:#f43f5e;"></button>
+
+      <!-- Ligne 3 : Col 1 = !insta, Col 2 = !so, Col 3 = /clear, Col 4 = !raid, Col 5-6 = touches libres -->
+      <button type="button" class="pb-key pb-cmd" data-svg="web" data-icon="" data-label="!insta" data-msg="instagram.com/XXXXXXXXXXXXXXXX" style="--accent:#e11d48;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="so" data-icon="" data-label="!so" data-msg="!so" style="--accent:#10b981;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="clear" data-icon="" data-label="/clear" data-msg="/clear" style="--accent:#f97316;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="raid" data-icon="" data-label="!raid" data-msg="!raid" style="--accent:#c084fc;"></button>
+      <button type="button" class="pb-key" data-svg="play" data-icon="" data-label="PLAY" data-msg="" style="--accent:#22c55e;"></button>
+      <button type="button" class="pb-key" data-svg="lock" data-icon="" data-label="LOCK" data-msg="" style="--accent:#f97316;"></button>
+    </div>
+  </div>
+
+  <div id="pbStatus">Initialisation Twitch...</div>
+</div>
+
+<style>
+  #pb-deck {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    padding: 12px;
+    gap: 8px;
+    box-sizing: border-box;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #f8fafc;
+    position: relative;
+    background: radial-gradient(circle at top, #18181f 0%, #0a0a0d 75%);
+    border-radius: 16px;
+    border: 1px solid #26262e;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  }
+  #pb-deck .pb-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    padding: 0 4px;
+  }
+  #pb-deck .pb-status-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  #pbDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #f87171;
+    box-shadow: 0 0 8px rgba(248, 113, 113, 0.7);
+  }
+  #pb-deck .pb-bezel {
+    flex: 1;
+    background: #050507;
+    border-radius: 12px;
+    padding: 10px;
+    border: 1px solid #1f1f26;
+    box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.9);
+    display: flex;
+    min-height: 0;
+  }
+  #pbGrid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 8px;
+    min-height: 0;
+  }
+  #pb-deck .pb-key {
+    --accent: #64748b;
+    position: relative;
+    overflow: hidden;
+    border-radius: 11px;
+    background: linear-gradient(160deg, #1b1c24 0%, #0d0e13 65%, #09090d 100%);
+    border: 1.5px solid #262730;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -3px 8px rgba(0, 0, 0, 0.75),
+      0 4px 10px rgba(0, 0, 0, 0.65);
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 6px;
+    transition: transform 0.08s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  #pb-deck .pb-key::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 48% 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+  }
+  #pb-deck .pb-key.pb-cmd {
+    border-color: color-mix(in srgb, var(--accent) 45%, #262730);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -10px 18px color-mix(in srgb, var(--accent) 22%, transparent),
+      0 4px 10px rgba(0, 0, 0, 0.65);
+  }
+  #pb-deck .pb-key:hover {
+    border-color: var(--accent);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 0 14px color-mix(in srgb, var(--accent) 35%, transparent),
+      0 4px 12px rgba(0, 0, 0, 0.7);
+  }
+  #pb-deck .pb-key:active {
+    transform: scale(0.94);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.9);
+  }
+  #pb-deck .pb-svg {
+    width: 28px;
+    height: 28px;
+    color: var(--accent);
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent));
+  }
+  #pb-deck .pb-ic {
+    font-size: 24px;
+    line-height: 1;
+  }
+  #pb-deck .pb-lb {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #f1f5f9;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+    line-height: 1;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #pbStatus {
+    font-size: 11px;
+    color: #94a3b8;
+    padding: 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
+
+<script>
+(function () {
+  // === VARIABLES EN DUR ===  STEP 1 : https://dev.twitch.tv/console    create application to have your ID Client --- 
+  // === VARIABLES EN DUR ===  STEP 2 : https://twitchtokengenerator.com    And generate your OAth by putting your ID Client of your application --
+  var TWITCH_USER = "USERTWITCH";
+  var TWITCH_CHANNEL = "NAMECHANNEL";
+  var TWITCH_TOKEN = "oauth:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+  // ========================
+
+  var STORAGE_KEY = "pb_twitch_deck_xl_v9";
+
+  var SVGS = {
+    lurk: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10h.01M15 10h.01M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></svg>',
+    clip: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>',
+    so: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+    chat: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    heart: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+    clear: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+    id: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><line x1="15" y1="8" x2="17" y2="8"/><line x1="15" y1="12" x2="17" y2="12"/><line x1="7" y1="16" x2="17" y2="16"/></svg>',
+    follow: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+    raid: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    sparkles: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg>',
+    trophy: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+    discord: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
+    rec: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>',
+    steam: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/></svg>',
+    mic: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>',
+    play: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
+    web: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>',
+    lock: '<svg class="pb-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'
+  };
+
+  var root = document.getElementById("pb-deck");
+  if (!root) return;
+
+  var dotEl = document.getElementById("pbDot");
+  var stateEl = document.getElementById("pbTwitchState");
+  var statusEl = document.getElementById("pbStatus");
+  var keys = Array.prototype.slice.call(root.querySelectorAll(".pb-key"));
+
+  var ws = null;
+  var isConnected = false;
+
+  var activeConfig = {
+    user: TWITCH_USER,
+    chan: TWITCH_CHANNEL,
+    token: TWITCH_TOKEN
+  };
+
+  function cleanChannel(val) {
+    return (val || "").trim().replace(/^#/, "").toLowerCase();
+  }
+
+  function cleanNick(val) {
+    return (val || "").trim().toLowerCase();
+  }
+
+  function cleanToken(val) {
+    var t = (val || "").trim();
+    if (!t) return "";
+    return t.toLowerCase().indexOf("oauth:") === 0 ? t : "oauth:" + t;
+  }
+
+  function setStatus(msg) {
+    if (statusEl) statusEl.textContent = msg;
+  }
+
+  function setTwitchState(text, ok) {
+    if (stateEl) {
+      stateEl.textContent = "Twitch : " + text;
+      stateEl.style.color = ok ? "#4ade80" : "#fca5a5";
+    }
+    if (dotEl) {
+      dotEl.style.background = ok ? "#4ade80" : "#f87171";
+      dotEl.style.boxShadow = ok ? "0 0 8px rgba(74,222,128,0.8)" : "0 0 8px rgba(248,113,113,0.7)";
+    }
+  }
+
+  function flash(el, borderColor) {
+    var prevBorder = el.style.borderColor;
+    var prevShadow = el.style.boxShadow;
+    el.style.borderColor = borderColor;
+    el.style.boxShadow = "0 0 18px " + borderColor;
+    setTimeout(function () {
+      el.style.borderColor = prevBorder;
+      el.style.boxShadow = prevShadow;
+    }, 260);
+  }
+
+  function renderKey(el) {
+    var customIcon = (el.getAttribute("data-icon") || "").trim();
+    var svgName = el.getAttribute("data-svg") || "";
+    var lb = el.getAttribute("data-label") || "";
+    var iconHtml = customIcon
+      ? '<span class="pb-ic">' + customIcon + '</span>'
+      : (SVGS[svgName] || '<span class="pb-ic">⚡</span>');
+    el.innerHTML = iconHtml + '<span class="pb-lb">' + lb + '</span>';
+  }
+
+  function loadConfigAndKeys() {
+    activeConfig.user = TWITCH_USER;
+    activeConfig.chan = TWITCH_CHANNEL;
+    activeConfig.token = TWITCH_TOKEN;
+
+    keys.forEach(function (k) {
+      renderKey(k);
+    });
+
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var data = JSON.parse(raw);
+        if (data && Array.isArray(data.keys)) {
+          data.keys.forEach(function (item, idx) {
+            if (!keys[idx] || !item) return;
+            keys[idx].setAttribute("data-icon", item.icon || "");
+            keys[idx].setAttribute("data-label", item.label || "");
+            keys[idx].setAttribute("data-msg", item.msg || "");
+            if ((item.msg || "").trim()) {
+              keys[idx].classList.add("pb-cmd");
+            }
+            renderKey(keys[idx]);
+          });
+        }
+      }
+    } catch (e) {}
+  }
+
+  function connectTwitch() {
+    var nick = cleanNick(activeConfig.user);
+    var chan = cleanChannel(activeConfig.chan);
+    var token = cleanToken(activeConfig.token);
+
+    if (!nick || !chan || !token) {
+      setStatus("Renseigne TWITCH_USER, TWITCH_CHANNEL et TWITCH_TOKEN dans le script");
+      return;
+    }
+
+    if (ws) {
+      try { ws.close(); } catch (e) {}
+      ws = null;
+    }
+
+    isConnected = false;
+    setTwitchState("connexion...", false);
+    setStatus("Connexion au chat Twitch #" + chan + "...");
+
+    ws = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
+
+    ws.onopen = function () {
+      ws.send("CAP REQ :twitch.tv/tags twitch.tv/commands");
+      ws.send("PASS " + token);
+      ws.send("NICK " + nick);
+      ws.send("JOIN #" + chan);
+    };
+
+    ws.onmessage = function (event) {
+      var raw = String(event.data || "");
+      if (raw.indexOf("PING") === 0) {
+        ws.send("PONG :tmi.twitch.tv");
+        return;
+      }
+      if (raw.indexOf(" 001 ") !== -1 || raw.indexOf(" JOIN #" + chan) !== -1) {
+        isConnected = true;
+        setTwitchState("connecté à #" + chan, true);
+        setStatus("Prêt • Commandes Twitch configurées sur #" + chan);
+      }
+      if (raw.indexOf("Login authentication failed") !== -1) {
+        isConnected = false;
+        setTwitchState("échec token", false);
+        setStatus("Token oauth invalide ou expiré");
+      }
+    };
+
+    ws.onerror = function () {
+      isConnected = false;
+      setTwitchState("erreur", false);
+      setStatus("Erreur de connexion WebSocket Twitch");
+    };
+
+    ws.onclose = function () {
+      isConnected = false;
+      setTwitchState("déconnecté", false);
+    };
+  }
+
+  loadConfigAndKeys();
+  connectTwitch();
+
+  keys.forEach(function (k) {
+    k.onclick = function () {
+      var msg = (this.getAttribute("data-msg") || "").trim();
+      var label = this.getAttribute("data-label") || "Touche";
+      var chan = cleanChannel(activeConfig.chan);
+
+      if (!msg) {
+        setStatus("Aucun message configuré sur " + label);
+        return;
+      }
+
+      if (!ws || ws.readyState !== WebSocket.OPEN || !isConnected) {
+        flash(this, "#ef4444");
+        setStatus("Connexion Twitch non active");
+        return;
+      }
+
+      ws.send("PRIVMSG #" + chan + " :" + msg);
+      flash(this, "#22c55e");
+      setStatus("Envoyé sur #" + chan + " : " + msg);
+    };
+  });
+})();
+</script>
