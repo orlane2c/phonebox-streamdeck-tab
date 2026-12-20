@@ -18,10 +18,13 @@ Screenshots with made-up PhoneBox StreamDeck Tab; OBS Studio, Volume, Microphone
 Community add-on. It is not part of PhoneBox and not affiliated with its author. It only uses PhoneBox's public local API (/api/push, /api/settings) and its Custom HTML widget, so the PhoneBox app and agent are unchanged.
 
 
+How it works
+
+
 
 Install
 
-How it works
+Put the code in the Custum HTML.
 
 Need to create/use your Twitch application ID Client from https://dev.twitch.tv/console
 
@@ -46,9 +49,35 @@ STEP 2 : https://twitchtokengenerator.com  And generate your OAth by putting you
 // ========================
 
 
-Put the HTML code in the HTML Widget.
+Modify in the code your Streamelement command or Streamlab commandes .
 
+ <div class="pb-bezel">
+    <div id="pbGrid">
+      <!-- Ligne 1 : Col 1 = !id, Col 2 = !discord, Col 3 = GG, Col 4 = !clip, Col 5-6 = touches libres -->
+      <button type="button" id="pbKeyId" class="pb-key pb-cmd" data-svg="id" data-icon="" data-label="!id" data-msg="VALEUR ID DE STREAMELEMENT/STREAMLAB" style="--accent:#a855f7;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="chat" data-icon="" data-label="!discord" data-msg="https://discord.gg/XXXXXXXXXXXXX" style="--accent:#8b5cf6;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="trophy" data-icon="" data-label="GG" data-msg="GG" style="--accent:#eab308;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="clip" data-icon="" data-label="!clip" data-msg="!clip" style="--accent:#f59e0b;"></button>
+      <button type="button" class="pb-key" data-svg="discord" data-icon="" data-label="DISCORD" data-msg="" style="--accent:#5865f2;"></button>
+      <button type="button" class="pb-key" data-svg="rec" data-icon="" data-label="OBS REC" data-msg="" style="--accent:#ef4444;"></button>
 
+      <!-- Ligne 2 : Col 1 = !model, Col 2 = !lurk, Col 3 = !50 de vie, Col 4 = !followage, Col 5-6 = touches libres -->
+      <button type="button" class="pb-key pb-cmd" data-svg="sparkles" data-icon="" data-label="!model" data-msg="https://tinyurl.com/XXXXXXXXXXX" style="--accent:#38bdf8;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="lurk" data-icon="" data-label="!lurk" data-msg="!lurk" style="--accent:#ec4899;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="heart" data-icon="" data-label="!50 de vie" data-msg="50% de vie restant" style="--accent:#ef4444;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="follow" data-icon="" data-label="!followage" data-msg="!followage" style="--accent:#14b8a6;"></button>
+      <button type="button" class="pb-key" data-svg="steam" data-icon="" data-label="STEAM" data-msg="" style="--accent:#38bdf8;"></button>
+      <button type="button" class="pb-key" data-svg="mic" data-icon="" data-label="MICRO" data-msg="" style="--accent:#f43f5e;"></button>
+
+      <!-- Ligne 3 : Col 1 = !insta, Col 2 = !so, Col 3 = /clear, Col 4 = !raid, Col 5-6 = touches libres -->
+      <button type="button" class="pb-key pb-cmd" data-svg="web" data-icon="" data-label="!insta" data-msg="instagram.com/XXXXXXXXXXXXXXXX" style="--accent:#e11d48;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="so" data-icon="" data-label="!so" data-msg="!so" style="--accent:#10b981;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="clear" data-icon="" data-label="/clear" data-msg="/clear" style="--accent:#f97316;"></button>
+      <button type="button" class="pb-key pb-cmd" data-svg="raid" data-icon="" data-label="!raid" data-msg="!raid" style="--accent:#c084fc;"></button>
+      <button type="button" class="pb-key" data-svg="play" data-icon="" data-label="PLAY" data-msg="" style="--accent:#22c55e;"></button>
+      <button type="button" class="pb-key" data-svg="lock" data-icon="" data-label="LOCK" data-msg="" style="--accent:#f97316;"></button>
+    </div>
+  </div>
 
 
 Requirements
