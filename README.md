@@ -1,34 +1,69 @@
 # PhoneBox StreamDeck Tab
 Stream Deck in PhoneBox Project in HTML
 
-A Games page for PhoneBox: while you play on your Windows PC, the phone on your desk shows the live FPS, frame time, 1% / 0.1% lows, a 2-minute FPS chart, the game's cover art, the session timer, today's play time and GPU / CPU / RAM load, for the whole PC and for the game itself. When you are not playing it shows your last session and your games ranked by play time, for the last 7 days or for all time.
+A Stream Deck page for PhoneBox:
+
+<img width="601" height="383" alt="image" src="https://github.com/user-attachments/assets/20be831b-fc72-4daa-8e03-2dbf8ac27b18" />
+
+Screenshots with made-up PhoneBox StreamDeck Tab; OBS Studio, Volume, Microphone,Selection du microphone, Discord et Discord: salon actuel
 
 
+<img width="604" height="379" alt="image" src="https://github.com/user-attachments/assets/290322f5-d7a7-485e-90b5-4b6301a38b68" />
+
+Screenshots with made-up PhoneBox StreamDeck Tab; OBS Studio, Volume, Microphone,Selection du microphone, Discord et Discord: salon actuel connected on a vocal.
 
 
-Screenshots with made-up games and numbers. Left: no game running, "Total" selected. Right: a portrait widget.
+<img width="635" height="306" alt="image" src="https://github.com/user-attachments/assets/04a381c5-4152-4bc9-a7da-837c16804d41" />
 
 Community add-on. It is not part of PhoneBox and not affiliated with its author. It only uses PhoneBox's public local API (/api/push, /api/settings) and its Custom HTML widget, so the PhoneBox app and agent are unchanged.
 
-Features
 
-
-Requirements
-Windows 10 or 11 and PhoneBox 0.9.24 or newer, with the agent running.
 
 Install
 
 How it works
 
+Need to create/use your Twitch application ID Client from https://dev.twitch.tv/console
 
+Need to create/use your Twitch OAth Token on the OAth Ywitch Page from https://twitchtokengenerator.com
+
+
+You need to put this in the HTML code here:
+
+
+// === VARIABLES EN DUR ===  
+
+STEP 1 : https://dev.twitch.tv/console    create application to have your ID Client --- 
+
+STEP 2 : https://twitchtokengenerator.com  And generate your OAth by putting your ID Client of your application --
+
+  var TWITCH_USER = "USERTWITCH";
+  
+  var TWITCH_CHANNEL = "NAMECHANNEL";
+  
+  var TWITCH_TOKEN = "oauth:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+  
+// ========================
+
+
+Put the HTML code in the HTML Widget.
+
+
+
+
+Requirements
+
+Windows 10 or 11 and PhoneBox 0.9.24 or newer, with the agent running.
 
 Privacy
+
 Everything runs on your PC and talks only to the PhoneBox agent on 127.0.0.1, except:
 
 
 Troubleshooting
 
 Thanks
+
 Thank you to everyone who helped make this tab better, with code, reports or ideas:
 @ersinkoc, for PhoneBox itself.
 
